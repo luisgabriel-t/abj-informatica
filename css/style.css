@@ -510,9 +510,22 @@
 
     /* ─── DROPDOWN CONTRATOS ─── */
     .nav-dropdown { position: relative; }
-    .nav-dropdown > a { display: flex; align-items: center; gap: 5px; cursor: pointer; }
-    .nav-dropdown > a::after { content: "▾"; font-size: 0.7rem; transition: transform 0.2s; }
+    /* inline-flex mantém o item alinhado com os outros links do menu */
+    .nav-dropdown > a { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    /* setinha ao lado do texto (o ::after padrão dos links é o sublinhado, em posição absoluta) */
+    .nav-dropdown > a::after {
+      content: "▾"; font-size: 0.7rem; transition: transform 0.2s;
+      position: static; width: auto; height: auto; background: none;
+    }
+    .nav-dropdown > a:hover::after { width: auto; }
     .nav-dropdown.open > a::after { transform: rotate(180deg); }
+    /* o sublinhado de hover do CONTRATOS passa para o ::before, como nos outros links */
+    .nav-dropdown > a::before {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--white);
+      transition: width 0.3s;
+    }
+    .nav-dropdown > a:hover::before { width: 100%; }
     .dropdown-menu {
       /* Invisible bridge area so there's no dead zone between link and menu */
       position: absolute;
