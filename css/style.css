@@ -76,6 +76,7 @@
       text-transform: uppercase;
       transition: color 0.2s;
       position: relative;
+      white-space: nowrap;
     }
     .nav-links a::after {
       content: '';
@@ -755,6 +756,14 @@
     /* ─── HAMBURGER ─── */
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1001; }
     .hamburger span { width: 24px; height: 1.5px; background: var(--white); transition: 0.3s; }
+
+    /* ─── NAVBAR em telas médias (notebooks pequenos / tablet na horizontal) ─── */
+    @media(min-width: 961px) and (max-width: 1180px) {
+      nav, nav.scrolled { padding-left: 32px; padding-right: 32px; }
+      .nav-links { gap: 18px; }
+      .nav-links a { letter-spacing: 1px; }
+      .nav-cta { padding: 8px 16px; }
+    }
 
     /* ─── MOBILE ─── */
     @media(max-width: 960px) {
